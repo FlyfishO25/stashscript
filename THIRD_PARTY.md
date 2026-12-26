@@ -25,3 +25,15 @@ Retrieved 2026-12-26 from [Rule-Hub revision 614af83](https://github.com/your98k
 YAML and mock JSON were parsed, regex patterns and jq expressions were checked against synthetic inputs, and all JS payloads passed syntax checks. No real-device testing was performed. The scripts still use MitM, and some rules may interfere with payment, ride, order, or ad flows. DiDi’s optional risky gateway/legacy trip switches are off by default; optional YouTube translation makes Google requests. Meituan forces a plaintext HTTP fallback and blocks broad IP ranges. Disable an override if normal service is affected.
 
 This is a reviewed snapshot, not a guarantee of continued safety. The repository main branch remains mutable; review any future changes before syncing.
+
+## 京东 / JingDong snapshot (2026-12-26)
+
+Original override is [your98k / Rule-Hub JingDong v3.1.1](https://github.com/your98k/Rule-Hub/blob/614af83e96a90a0cc722880ef4d6272475b42e64/Stash/JingDong.stoverride). All author metadata and credits are preserved. The only changes are three remote provider URLs redirected to the mirror under `js/` on main. Source SHA-256: `7adb16f0580c34f1ec29584b1c67d0d422f654469a4e919bbaf495272425a15b`; mirror SHA-256: `a40c4a359f097c063cc1279eae7ecefd0d11c48a6ee5d3c2d1e358c54081aa5e`.
+
+| Vendored file | Original script (credit) | SHA-256 |
+| --- | --- | --- |
+| `js/JingDongPure.js` | [your98k/Rule-Hub](https://github.com/your98k/Rule-Hub/blob/614af83e96a90a0cc722880ef4d6272475b42e64/Script/JingDongPure.js) | `e3c02301e55938abdbd4a180646972befa2fbd36e54be2863dfde4bda948f689` |
+| `js/jd_price_notify.js` | [mw418/Loon](https://github.com/mw418/Loon/blob/main/script/jd_price.js) | `4265f76ce4466ce52b8b6c3fa7d037a17ce9a63fc5030ebf1dc879c2a707be43` |
+| `js/jd_price_embed.js` | [wf021325/qx](https://github.com/wf021325/qx/blob/master/js/jd_price.js) | `d6d03a94e85607a4355d9bc0eaed16319cf5872f79e6dc6e4d668fa6d1578ecb` |
+
+The price scripts retain their original attribution to githubdulong, wf021325, mw418 and referenced contributors. The inlined JD ad-cleaner is identical to the downloaded JS. Price comparison captures and stores the Manmanbuy request body/device ID, then sends product and associated lookup credentials to Manmanbuy services. The embedded price comparison and credential capture are enabled by default; disable them in Stash if only using ad blocking. The notification variant can log the identifier; avoid sharing script logs. No live credentials, HTTP traffic or app were used in this review. JavaScript syntax, mock JSON and YAML checked locally; no real-device validation.
