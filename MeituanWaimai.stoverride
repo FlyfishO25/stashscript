@@ -1,0 +1,14 @@
+name: '美团外卖 · 轻量去广告'
+desc: '仅拦截独立广告 SDK 域名；无需 MitM。不能保证移除开屏、站内横幅或缓存广告。'
+category: '去广告'
+version: '1.0.0'
+date: '2026-12-26'
+homepage: 'https://github.com/FlyfishO25/stashscript'
+
+# 保守策略：仅匹配独立广告域名，不拦截共享业务接口。
+# 不修改 DNS、QUIC、IPv6、证书、HTTP 请求或响应。
+# 参考广告域名的公开分类：
+# https://github.com/HuHanwenOfficail/ADBlock-for-ChineseSoftware
+# 如有功能异常，禁用本覆写即可恢复原分流。
+rules:
+  - 'DOMAIN,mads.meituan.com,REJECT'
